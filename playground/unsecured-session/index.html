@@ -2,19 +2,47 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Unsecured Session Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Session Management – Login and Logout QA Demo | QA on time</title>
+    <meta name="description" content="Explore login, profile, and logout behavior in a simulated application for practicing session management testing.">
+    <link rel="canonical" href="https://qaontime.com/playground/unsecured-session/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QA on time">
+    <meta property="og:title" content="Session Management – Login and Logout QA Demo | QA on time">
+    <meta property="og:description" content="Explore login, profile, and logout behavior in a simulated application for practicing session management testing.">
+    <meta property="og:url" content="https://qaontime.com/playground/unsecured-session/">
+    <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QA on time — software testing by Liudas Jankauskas">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../exercise.css">
     <link rel="stylesheet" href="style.css">
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Playground", "item": "https://qaontime.com/playground/"},
+        {"@type": "ListItem", "position": 2, "name": "Session Management Testing", "item": "https://qaontime.com/playground/unsecured-session/"}
+      ]
+    }
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-KJBT697CX9');
-</script>
+      gtag('config', 'G-KJBT697CX9');
+    </script>
+</head>
 <body>
+    <h1 class="exercise-heading">Session Management Testing</h1>
+    <nav class="exercise-nav exercise-nav-pinned" aria-label="Playground navigation">
+      <a href="/playground/">Back to the QA playground</a>
+    </nav>
     <div id="loginForm">
         <h2>Login</h2>
         <input type="text" id="username" placeholder="Username">

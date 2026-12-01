@@ -3,39 +3,101 @@
 
 <head>
     <meta charset="utf-8">
-    <title>RENTGEN: Behavior-First API Testing Before Automation</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="A technical white paper describing Rentgen, a deterministic behavior-first API testing system operating in the Automation Before Automation phase.">
+    <title>Rentgen: Behavior-First API Testing White Paper | QA on time</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn how Rentgen uses a single working HTTP request to explore API validation, error handling and protocol behavior before teams build automated regression suites.">
+    <meta name="author" content="Liudas Jankauskas">
+    <link rel="canonical" href="https://qaontime.com/research/rentgen-white-paper.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="QA on time">
+    <meta property="og:title" content="Rentgen: Behavior-First API Testing Before Automation">
+    <meta property="og:description" content="Learn how Rentgen uses a single working HTTP request to explore API validation, error handling and protocol behavior before teams build automated regression suites.">
+    <meta property="og:url" content="https://qaontime.com/research/rentgen-white-paper.html">
+    <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QA on time">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://qaontime.com/research/rentgen-white-paper.html#article",
+          "mainEntityOfPage": "https://qaontime.com/research/rentgen-white-paper.html",
+          "headline": "Rentgen: Behavior-First API Testing Before Automation",
+          "description": "Learn how Rentgen uses a single working HTTP request to explore API validation, error handling and protocol behavior before teams build automated regression suites.",
+          "inLanguage": "en",
+          "genre": "White paper",
+          "author": {
+            "@type": "Person",
+            "@id": "https://qaontime.com/#liudas-jankauskas",
+            "name": "Liudas Jankauskas",
+            "url": "https://qaontime.com/"
+          },
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://qaontime.com/research/rentgen-white-paper.pdf",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://qaontime.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Research",
+              "item": "https://qaontime.com/research/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Rentgen White Paper"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <style>
     body {
         margin: 0;
-        padding: 2rem;
+        padding: clamp(1rem, 4vw, 2rem);
     }
     #wrapper {
         max-width: 60rem;
         margin: 0 auto;
     }
 
-    h1, h2, h3 {
+    h1, h2, .byline, .paper-subtitle {
         text-align: center;
         text-transform: uppercase;
         margin-top: 2rem;
     }
 
     h1 {
-        font-size: 28px;
+        font-size: clamp(1.5rem, 4vw, 1.75rem);
     }
 
     h2 {
         font-size: 16px;
     }
 
-    h3 {
-        font-size: 16px;
+    .byline, .paper-subtitle {
+        font-weight: bold;
+        margin-top: 1rem;
     }
 
-    h1 + h2 {
-        margin-top: 1rem;
+    .paper-breadcrumb {
+        font-size: 0.875rem;
     }
 
     .meta {
@@ -69,6 +131,7 @@
 
     .footnotes {
         margin-top: 2rem;
+        overflow-wrap: anywhere;
     }
 
     .footnotes hr {
@@ -91,20 +154,21 @@
 
     table.paper-table {
         width: 100%;
+        overflow-wrap: anywhere;
         border-collapse: collapse;
         margin: 1rem 0;
     }
 
     table.paper-table th {
         border: 1px solid #000;
-        padding: 12px;
+        padding: clamp(0.375rem, 1.5vw, 0.75rem);
         text-align: center;
         background: #d9d9d9;
     }
 
     table.paper-table td {
         border: 1px solid #000;
-        padding: 12px;
+        padding: clamp(0.375rem, 1.5vw, 0.75rem);
         vertical-align: top;
     }
 
@@ -124,12 +188,10 @@
         body { padding: 0; }
         a { color: #000; text-decoration: none; }
         table, tr, td, th { break-inside: avoid; }
-        h1, h2, h3 { break-after: avoid; }
+        h1, h2 { break-after: avoid; }
+        .paper-breadcrumb { display: none; }
     }
     </style>
-    <link rel="canonical" href="https://qaontime.com/research/rentgen-white-paper.html">
-</head>
-
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
 <script>
@@ -139,20 +201,30 @@
   gtag('config', 'G-KJBT697CX9');
 </script>
 
+</head>
+
 <body>
-    <div id="wrapper">
-        <h1>RENTGEN: Behavior-First API Testing Before Automation</h1>
-        <h3>A deterministic method for generating structured API evidence from a single known-good request</h3>
-        <h2>by Liudas Jankauskas</h2>
+    <main id="wrapper">
+        <nav class="paper-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span aria-hidden="true">/</span>
+            <a href="/research/">Research</a> <span aria-hidden="true">/</span>
+            <span aria-current="page">Rentgen White Paper</span>
+        </nav>
 
-        <p class="meta">
-            [First version: July 2026]<br>
-            [<a href="https://rentgen.io">rentgen.io</a>]<br>
-            pdf-version: [<a href="https://qaontime.com/research/rentgen-white-paper.pdf">PDF</a>]<br>
-            www-version: [<a href="https://qaontime.com/research/rentgen-white-paper.html">WWW</a>]
-        </p>
+        <header>
+            <h1>Rentgen: Behavior-First API Testing Before Automation</h1>
+            <p class="paper-subtitle">
+                A deterministic method for generating structured API evidence from a single known-good request
+            </p>
+            <p class="byline">By <a href="/" rel="author">Liudas Jankauskas</a></p>
+            <p class="meta">
+                First version · <time datetime="2026-07">July 2026</time><br>
+                <a href="rentgen-white-paper.pdf">Read the white paper as a PDF</a>
+                <br><a href="https://rentgen.io">Rentgen project</a>
+            </p>
+        </header>
 
-        <h3>Abstract</h3>
+        <h2>Abstract</h2>
         <p class="abstract">
             API testing often begins with a single successful request, which is frequently misinterpreted as sufficient proof
             that an endpoint works. While this confirms basic reachability, it reveals little about how the API handles malformed
@@ -174,7 +246,7 @@
             from real-world production APIs, while also outlining an experimental AI-directed discovery architecture.
         </p>
 
-        <h3>Introduction</h3>
+        <h2>Introduction</h2>
         <p>
             Modern API clients make it trivial to send a request and receive a successful response. However, a single 2xx
             response reveals very little about how the API actually behaves when its assumptions are challenged — malformed
@@ -197,7 +269,7 @@
             for teams to discover risks and make better-informed decisions about their testing strategy.
         </p>
 
-        <h3>1. The Testing Gap</h3>
+        <h2>1. The Testing Gap</h2>
         <p>
             A single 2xx response shows that one specific request succeeded under one specific set of conditions. It does not
             establish how the API behaves when those conditions change or its assumptions are violated. When malformed or invalid
@@ -253,7 +325,7 @@
             </tbody>
         </table>
 
-        <h3>2. Design Principles</h3>
+        <h2>2. Design Principles</h2>
         <p>Rentgen follows five design principles that define how tests are generated, executed, evaluated, and stored.</p>
         <ul>
             <li>
@@ -282,7 +354,7 @@
             portable, and under the user’s control.
         </p>
 
-        <h3>3. Operating Model</h3>
+        <h2>3. Operating Model</h2>
         <p>
             The workflow starts with a request that is known to produce a successful response. In the desktop application,
             the request can be imported directly from cURL format and parsed into its components: HTTP method, URL, headers,
@@ -340,7 +412,7 @@
         </p>
 
 
-        <h3>4. Test Taxonomy</h3>
+        <h2>4. Test Taxonomy</h2>
         <p>
             Rentgen organizes its generated results into three broad categories: data-driven input tests, protocol and
             security-hygiene checks, and performance insights.
@@ -436,7 +508,7 @@
             </tr>
         </table>
 
-        <h3>5. Portable Project Configuration</h3>
+        <h2>5. Portable Project Configuration</h2>
         <p>
             A <code>.rentgen</code> project file stores the configuration and state associated with a Rentgen project: requests,
             collections, static and dynamic environment variables, field mappings, expected outcomes, ignored checks, and
@@ -471,7 +543,7 @@
             </tbody>
         </table>
 
-        <h3>6. Local-First Trust Model</h3>
+        <h2>6. Local-First Trust Model</h2>
         <p>
             API requests often contain credentials, personal or regulated data, internal hostnames, and proprietary schemas.
             Rentgen treats locality as an architectural constraint: the desktop application does not require user accounts,
@@ -488,7 +560,7 @@
             safeguards beyond default test generation.
         </p>
 
-        <h3>7. Evidence and Field Observations</h3>
+        <h2>7. Evidence and Field Observations</h2>
         <p>
             Rentgen has been tested against public production APIs including ChatGPT, Amazon, Jira, Proton Pass, Revolut,
             Trello, Azure DevOps, and Stripe. Published case studies document observations such as malformed-input 500
@@ -593,7 +665,7 @@
         </tbody>
         </table>
 
-        <h3>8. Relationship to Existing Testing</h3>
+        <h2>8. Relationship to Existing Testing</h2>
         <p>
             Rentgen does not replace API clients such as Postman or cURL, nor programmable test frameworks such as REST Assured,
             Playwright, or contract-testing tools. It is also not intended to replace dedicated security scanners or load-testing
@@ -631,7 +703,7 @@
             of a single tool <a class="footnote" href="#_ftn4" id="_ftnref4">[4]</a>.
         </p>
 
-        <h3>9. Limitations and Validity Considerations</h3>
+        <h2>9. Limitations and Validity Considerations</h2>
         <p>
             Rentgen produces structured and repeatable evidence. As with any black-box testing approach, the resulting coverage
             depends on the supplied requests, observable responses, configured environment, and available domain context.
@@ -682,7 +754,7 @@
             systematic API discovery layer.
         </p>
 
-        <h3>10. AI-Directed API Discovery with Rentgen</h3>
+        <h2>10. AI-Directed API Discovery with Rentgen</h2>
         <p>
             Rentgen.io is researching an AI-directed extension of Rentgen in which a language model participates directly in a
             live API discovery session. This direction differs fundamentally from workflows that use an LLM to generate test
@@ -742,7 +814,7 @@
             AI-directed exploration can search for unexpected paths and decide dynamically where deeper investigation may be valuable.
         </p>
 
-        <h3>Conclusion</h3>
+        <h2>Conclusion</h2>
         <p>
             Rentgen demonstrates that useful API testing can begin before a traditional automated test suite exists. Starting
             from one known-good request, it systematically executes request variations and captures evidence about validation,
@@ -761,10 +833,10 @@
         <p class="meta-bottom">
             [Rentgen: <a href="https://rentgen.io">rentgen.io</a>]<br>
             [Liudas Jankauskas homepage: <a href="https://qaontime.com">qaontime.com</a>]<br>
-            [More research: <a href="https://qaontime.com/research">qaontime.com/research</a>]
+            [More research: <a href="/research/">qaontime.com/research</a>]
         </p>
 
-        <h3>References</h3>
+        <h2>References</h2>
         <div class="footnotes">
             <hr>
             <ol>
@@ -785,7 +857,7 @@
                 <li><a id="_ftn8" href="#_ftnref8">[8]</a> Rentgen.io Research Initiative, Boruzele: AI-Powered Exploratory Testing Agent, 2026. Available: <a href="https://github.com/Rentgen-io/boruzele" target="_blank">https://github.com/Rentgen-io/boruzele</a></li>
             </ol>
         </div>
-    </div>
+    </main>
 </body>
 
 </html>

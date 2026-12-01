@@ -2,50 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Research and publications – QA on time</title>
+  <title>Software Testing Research & White Papers | QA on time</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="Books, white papers and technical essays by Liudas Jankauskas, including The Power of Ten for API Testing."
+    content="Explore software testing white papers, books and essays by Liudas Jankauskas on HTTP API testing, Rentgen and Automation Before Automation."
   />
+  <link rel="canonical" href="https://qaontime.com/research/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QA on time" />
+  <meta property="og:title" content="Software Testing Research & White Papers | QA on time" />
+  <meta property="og:description" content="White papers, books and essays on HTTP API testing, Rentgen and Automation Before Automation by Liudas Jankauskas." />
+  <meta property="og:url" content="https://qaontime.com/research/" />
+  <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QA on time — software testing by Liudas Jankauskas" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../style.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "QA on time", "item": "https://qaontime.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://qaontime.com/research/" }
+      ]
+    }
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KJBT697CX9');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-KJBT697CX9');
-</script>
 <body>
   <header class="top-nav">
     <div class="container nav-inner">
-      <a class="logo">
+      <a class="logo" href="/">
         <span class="logo-mark">QA</span>
         <span class="logo-text">on time</span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="../index.html#hero">About</a>
-        <a href="../index.html#focus">What I do</a>
-        <a href="../index.html#rentgen">Rentgen</a>
-        <a href="../index.html#qa-notebook">QA Notebook</a>
-        <a href="../index.html#training">Training</a>
-        <a href="index.html">Research</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="/">Home</a>
+        <a href="/#rentgen">Rentgen</a>
+        <a href="/qa-notebook.html">QA Notebook</a>
+        <a href="/playground/">Playground</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/#contact">Contact</a>
       </nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <main>
     <section class="section">
       <div class="container research-page">
-        <p class="eyebrow">Research</p>
-        <h1>Research and publications</h1>
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">QA on time</a>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">Research</span>
+        </nav>
+        <h1>Software testing research and publications</h1>
 
         <p class="section-sub">
           Books, white papers and technical essays on software testing and automation.
@@ -76,7 +98,7 @@
 
           <article class="research-item">
             <div>
-              <h2>The Power of Ten – Rules for Testing HTTP APIs</h2>
+              <h2><a href="the-power-of-ten-rules-for-testing-http-apis.html">The Power of Ten – Rules for Testing HTTP APIs</a></h2>
               <p>
                 Ten practical rules for testing HTTP APIs beyond expected business scenarios,
                 covering validation, authorization, response semantics, failure handling,
@@ -84,12 +106,11 @@
               </p>
               <span class="small-note">Published · September 2026 · White Paper</span>
             </div>
-            <a href="the-power-of-ten-rules-for-testing-http-apis.html" class="text-link">Read the white paper</a>
           </article>
 
           <article class="research-item">
             <div>
-              <h2>Rentgen: API Discovery Before Traditional Automation</h2>
+              <h2><a href="rentgen-white-paper.html">Rentgen: Behavior-First API Testing Before Automation</a></h2>
               <p>
                 A white paper on turning one working API request into systematic discovery
                 across validation, robustness, protocol behavior, security hygiene, and
@@ -97,19 +118,17 @@
               </p>
               <span class="small-note">Published · July 2026 · White Paper</span>
             </div>
-            <a href="rentgen-white-paper.html" class="text-link">Read →</a>
           </article>
 
           <article class="research-item">
             <div>
-              <h2>Automation Before Automation (ABA)</h2>
+              <h2><a href="automation-before-automation.html">Automation Before Automation (ABA)</a></h2>
               <p>
                 Defining an intermediate testing phase between exploratory testing
                 and traditional automated test suites.
               </p>
               <span class="small-note">Published · June 2026 · White Paper</span>
             </div>
-            <a href="automation-before-automation.html" class="text-link">Read →</a>
           </article>
 
           <article class="research-item">

@@ -1,20 +1,48 @@
 <!DOCTYPE html>
-<html lang="lt">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Timer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timer – State Transition Testing Exercise | QA on time</title>
+    <meta name="description" content="Practice state transition testing with a stopwatch. Compare the display and timer behavior when you start, stop, resume, and clear it.">
+    <link rel="canonical" href="https://qaontime.com/playground/timer-state-transition/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QA on time">
+    <meta property="og:title" content="Timer – State Transition Testing Exercise | QA on time">
+    <meta property="og:description" content="Practice state transition testing with a stopwatch. Compare the display and timer behavior when you start, stop, resume, and clear it.">
+    <meta property="og:url" content="https://qaontime.com/playground/timer-state-transition/">
+    <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QA on time — software testing by Liudas Jankauskas">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../exercise.css">
     <link rel="stylesheet" href="style.css">
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Playground", "item": "https://qaontime.com/playground/"},
+        {"@type": "ListItem", "position": 2, "name": "Timer State Transition Exercise", "item": "https://qaontime.com/playground/timer-state-transition/"}
+      ]
+    }
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-KJBT697CX9');
-</script>
+      gtag('config', 'G-KJBT697CX9');
+    </script>
+</head>
 <body>
+    <h1 class="exercise-heading">Timer State Transition Exercise</h1>
+    <nav class="exercise-nav exercise-nav-pinned" aria-label="Playground navigation">
+      <a href="/playground/">Back to the QA playground</a>
+    </nav>
     <div id="timer">
         <div id="display">00:00:00</div>
         <button id="start">Start</button>

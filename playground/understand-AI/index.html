@@ -3,19 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AI Neural Network Demo</title>
+  <title>Interactive Neural Network Demo | QA on time</title>
+  <meta name="description" content="Train a small neural network in your browser to distinguish rabbits from dogs. Edit training data, try new inputs, and see how its neurons respond." />
+  <link rel="canonical" href="https://qaontime.com/playground/understand-AI/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QA on time" />
+  <meta property="og:title" content="Interactive Neural Network Demo | QA on time" />
+  <meta property="og:description" content="Train a small neural network in your browser to distinguish rabbits from dogs. Edit training data, try new inputs, and see how its neurons respond." />
+  <meta property="og:url" content="https://qaontime.com/playground/understand-AI/" />
+  <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QA on time — software testing by Liudas Jankauskas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../exercise.css" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Playground", "item": "https://qaontime.com/playground/"},
+        {"@type": "ListItem", "position": 2, "name": "Interactive Neural Network Demo", "item": "https://qaontime.com/playground/understand-AI/"}
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  gtag('config', 'G-KJBT697CX9');
-</script>
+    gtag('config', 'G-KJBT697CX9');
+  </script>
+</head>
 <body>
   <div class="container">
     <h1>How AI Thinks 🧠</h1>
@@ -135,5 +158,8 @@
   </div>
 
   <script src="script.js"></script>
+  <nav class="exercise-nav" aria-label="Playground navigation">
+    <a href="/playground/">Back to the QA playground</a>
+  </nav>
 </body>
 </html>

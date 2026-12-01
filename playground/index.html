@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Software Testing Playground | QA on time</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice API testing, exploratory testing, test automation and state transition testing with interactive software QA exercises by Liudas Jankauskas.">
+  <link rel="canonical" href="https://qaontime.com/playground/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QA on time">
+  <meta property="og:title" content="Software Testing Playground | QA on time">
+  <meta property="og:description" content="Hands-on exercises for API testing, exploratory testing, automation and state transition testing.">
+  <meta property="og:url" content="https://qaontime.com/playground/">
+  <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QA on time — software testing by Liudas Jankauskas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "QA on time", "item": "https://qaontime.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Testing Playground", "item": "https://qaontime.com/playground/" }
+      ]
+    }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KJBT697CX9');
+  </script>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">QA</span>
+        <span class="logo-text">on time</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#training">Training</a>
+        <a href="/playground/" aria-current="page">Playground</a>
+        <a href="/interview/">Interview Questions</a>
+        <a href="/research/">Research</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main class="section">
+    <div class="container playground-hub">
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">QA on time</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">Testing Playground</span>
+      </nav>
+      <h1>Software Testing Playground</h1>
+      <p class="section-sub">Choose a browser exercise to practice exploratory testing, API testing or test automation.</p>
+      <section class="playground-group" id="validation">
+        <h2>API, validation and session testing</h2>
+        <ul class="grid-3 playground-list">
+          <li class="card">
+            <h3><a href="/playground/api-calculator/">API Calculator</a></h3>
+            <p>Compare calculator inputs with the responses returned by its HTTP API.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/ad/">Classified Ads Form</a></h3>
+            <p>Check required fields and validation rules in a classified ads form.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/unsecured-session/">Login and Session Management</a></h3>
+            <p>Observe how login, logout and navigation affect a simulated session.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/human-or-robot/">Typing Behavior Demo</a></h3>
+            <p>Explore how a simplified human-or-robot detector responds to typing patterns.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/human-moving-mouse/">Mouse Movement Demo</a></h3>
+            <p>Observe how a demo classifier responds to different mouse movements.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="playground-group" id="states-and-boundaries">
+        <h2>State transitions, boundaries and decision tables</h2>
+        <ul class="grid-3 playground-list">
+          <li class="card">
+            <h3><a href="/playground/atm-state-transition-bug/">ATM State Transition Testing</a></h3>
+            <p>Track which actions an ATM allows at each step and look for invalid transitions.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/timer-state-transition/">Timer State Transition Testing</a></h3>
+            <p>Model how start, pause, resume and reset affect the timer.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/Y2K-bug/">Y2K Age Calculator</a></h3>
+            <p>Explore what happens around date boundaries and two-digit years.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/water-flow-simulation/">Water Flow Simulator</a></h3>
+            <p>Use a decision table to compare outcomes for combinations of controls.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/pentium-fdiv-bug/">Pentium FDIV Bug Demo</a></h3>
+            <p>Compare simulated calculator results to study a historical division defect.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="playground-group" id="exploratory-testing">
+        <h2>Exploratory testing and automation</h2>
+        <ul class="grid-3 playground-list">
+          <li class="card">
+            <h3><a href="/playground/black-box/">Black-Box Testing Exercise</a></h3>
+            <p>Use observable inputs and outputs to infer how the mystery box works.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/perfect/">Mystery Number Checker</a></h3>
+            <p>Try different inputs and infer the rule that decides which numbers pass.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/search-string/">String Search Exercise</a></h3>
+            <p>Add records and investigate how search handles gaps, case and partial matches.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/bugbook/">BugBook</a></h3>
+            <p>Explore the behavior of a small social app and document what you find.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/mini-paint-app/">Mini Paint Canvas</a></h3>
+            <p>Practice testing drawing controls, color selection and clearing a canvas.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/memory-game/">Memory Matching Game</a></h3>
+            <p>Test card matching and automate checks for the game flow.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/tic-tac-toe/">Tic-Tac-Toe</a></h3>
+            <p>Model valid moves, winning lines and draw conditions.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/ping-pong/">Browser Ping Pong</a></h3>
+            <p>Test mouse input, paddle movement and scoring in a browser game.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/slot-machine-game/">Slot Machine Simulator</a></h3>
+            <p>Check spin behavior and payout rules in a simulated game.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/monty-hall/">Monty Hall Simulator</a></h3>
+            <p>Compare staying and switching over repeated trials.</p>
+          </li>
+          <li class="card">
+            <h3><a href="/playground/understand-AI/">Interactive Neural Network Demo</a></h3>
+            <p>Observe how changing inputs affects a simple model’s output.</p>
+          </li>
+        </ul>
+      </section>
+      <p>For more API practice, try the <a href="https://testingmarathon.com/testing/demo/">Testing Marathon calculator demo</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> QA on time – Liudas Jankauskas.</span>
+      <a href="/research/">Software testing research and publications</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

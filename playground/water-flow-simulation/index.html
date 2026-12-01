@@ -1,20 +1,48 @@
 <!DOCTYPE html>
-<html lang="lt">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Water Flow Simulation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Water Flow Simulator – Decision Table Testing | QA on time</title>
+    <meta name="description" content="Open and close valves in an interactive water flow simulator and use a decision table to verify combinations of pipe and indicator states.">
+    <link rel="canonical" href="https://qaontime.com/playground/water-flow-simulation/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QA on time">
+    <meta property="og:title" content="Water Flow Simulator – Decision Table Testing | QA on time">
+    <meta property="og:description" content="Open and close valves in an interactive water flow simulator and use a decision table to verify combinations of pipe and indicator states.">
+    <meta property="og:url" content="https://qaontime.com/playground/water-flow-simulation/">
+    <meta property="og:image" content="https://qaontime.com/assets/qa-on-time-social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QA on time — software testing by Liudas Jankauskas">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../exercise.css">
     <link rel="stylesheet" href="style.css">
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Playground", "item": "https://qaontime.com/playground/"},
+        {"@type": "ListItem", "position": 2, "name": "Water Flow Simulator", "item": "https://qaontime.com/playground/water-flow-simulation/"}
+      ]
+    }
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJBT697CX9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-KJBT697CX9');
-</script>
+      gtag('config', 'G-KJBT697CX9');
+    </script>
+</head>
 <body>
+    <h1 class="exercise-heading">Water Flow Simulator</h1>
+    <nav class="exercise-nav exercise-nav-pinned" aria-label="Playground navigation">
+      <a href="/playground/">Back to the QA playground</a>
+    </nav>
     <div class="container">
         <div class="controls">
             <div class="valve" onclick="toggleValve(1)" id="valve1">Valve 1</div>

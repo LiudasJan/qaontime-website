@@ -1,0 +1,31 @@
+.exercise-nav {
+  text-align: center;
+  padding: 1rem 0.75rem;
+}
+
+.exercise-nav-pinned {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.exercise-nav a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #1e3a5f;
+  font: 500 0.875rem/1.5 system-ui, sans-serif;
+}
+
+.exercise-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
