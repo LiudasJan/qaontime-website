@@ -359,6 +359,69 @@ h2 {
   font-size: 13px;
 }
 
+.book-feature {
+  display: grid;
+  grid-template-columns: clamp(72px, 12vw, 112px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px clamp(14px, 2.5vw, 24px);
+  padding: clamp(16px, 3vw, 28px);
+  border-inline-start: 4px solid var(--accent);
+  scroll-margin-top: 72px;
+}
+
+.book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+}
+
+.book-feature .eyebrow {
+  margin: 0 0 6px;
+}
+
+.book-summary {
+  max-width: 54ch;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.book-actions .btn {
+  min-height: 44px;
+}
+
+@media (max-width: 900px) {
+  .book-feature {
+    grid-template-columns: clamp(72px, 12vw, 112px) minmax(0, 1fr);
+  }
+
+  .book-cover {
+    grid-row: span 2;
+  }
+
+  .book-actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .book-cover {
+    grid-row: auto;
+  }
+
+  .book-actions {
+    grid-column: 1 / -1;
+  }
+}
+
 .row-note {
   margin-top: 24px;
   font-size: 14px;
