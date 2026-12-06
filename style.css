@@ -666,3 +666,127 @@ h2 {
     gap: 8px;
   }
 }
+
+/* Defence QA page */
+
+.defence-page .defence-intro {
+  background: #19231f;
+  color: #f9faf7;
+}
+
+.defence-page .intro-layout,
+.defence-page .example-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 84px);
+  align-items: center;
+}
+
+.defence-page .intro-layout {
+  padding-block: clamp(28px, 4vw, 54px);
+}
+
+.defence-page .intro-copy h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.defence-page .intro-copy .eyebrow {
+  color: #e2cbac;
+  letter-spacing: 0.12em;
+}
+
+.defence-page .intro-copy > p:not(.eyebrow) {
+  max-width: 52ch;
+  margin-block: 22px 28px;
+  color: #e0e6df;
+  font-size: 1.1rem;
+}
+
+.defence-page figure {
+  margin: 0;
+}
+
+.defence-page figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.defence-page figcaption {
+  margin-top: 7px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.defence-page .portrait {
+  width: min(100%, 350px);
+  justify-self: center;
+}
+
+.defence-page .portrait figcaption {
+  color: #d2d9d1;
+}
+
+.defence-page .section {
+  scroll-margin-top: 48px;
+}
+
+.defence-page .capabilities {
+  margin-top: 24px;
+}
+
+.defence-page .capabilities article {
+  border-top: 2px solid #bf621c;
+  padding-top: 14px;
+}
+
+.defence-page .capabilities h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.defence-page .capabilities p,
+.defence-page .example-copy p,
+.defence-page .contact-copy {
+  color: #46505a;
+}
+
+.defence-page .example-copy > a,
+.defence-page .site-footer a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.defence-page .exhibition-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 8px;
+}
+
+.defence-page .exhibition-pair figcaption {
+  grid-column: 1 / -1;
+}
+
+.defence-page .contact-copy {
+  max-width: 60ch;
+}
+
+@media (max-width: 720px) {
+  .defence-page .intro-layout,
+  .defence-page .example-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .defence-page .portrait {
+    justify-self: start;
+  }
+
+  .defence-page .section {
+    padding-block: 42px;
+  }
+}
